@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Takeaways & Further Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('https://sfile.chatglm.cn/images-ppt/b8eb3efe514c.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 40px 70px 20px;
+        }
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .content {
+            display: flex;
+            flex-grow: 1;
+            padding: 0 70px 40px;
+        }
+        .left-content {
+            flex: 1;
+            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .intro {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .highlight {
+            color: #64B5F6;
+            font-weight: 600;
+        }
+        .takeaways {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .takeaway {
+            display: flex;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .takeaway-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .takeaway-icon i {
+            font-size: 28px;
+            color: #64B5F6;
+        }
+        .takeaway-content {
+            flex-grow: 1;
+        }
+        .takeaway-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #90CAF9;
+            margin-bottom: 5px;
+        }
+        .takeaway-desc {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+        .resources {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-left: 4px solid #64B5F6;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: auto;
+        }
+        .resources-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #90CAF9;
+        }
+        .resource-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .resource-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(100, 181, 246, 0.15);
+            border-radius: 6px;
+            padding: 10px;
+            width: calc(50% - 5px);
+        }
+        .resource-item i {
+            font-size: 20px;
+            margin-right: 8px;
+            color: #64B5F6;
+        }
+        .resource-text {
+            font-size: 18px;
+        }
+        .process-container {
+            background-color: rgba(18, 18, 18, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .process-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #90CAF9;
+            text-align: center;
+        }
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .process-step {
+            display: flex;
+            align-items: center;
+            background-color: rgba(100, 181, 246, 0.15);
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+        }
+        .process-step:not(:last-child):after {
+            content: '\e5db';
+            font-family: 'Material Icons';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #64B5F6;
+            font-size: 30px;
+        }
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #64B5F6;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex-grow: 1;
+        }
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #90CAF9;
+        }
+        .qa-section {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .qa-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #90CAF9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qa-title i {
+            margin-right: 8px;
+            font-size: 24px;
+            color: #64B5F6;
+        }
+        .nav-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        .nav-button:hover {
+            opacity: 1;
+            background-color: rgba(100, 181, 246, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button i {
+            font-size: 36px;
+            color: #64B5F6;
+        }
+        .nav-left {
+            left: 30px;
+        }
+        .nav-right {
+            right: 30px;
+        }
+        .slide:hover .nav-button {
+            opacity: 0.7;
+        }
+        .slide:hover .nav-button:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">Key Takeaways & Further Learning</h1>
+        </div>
+        <div class="content">
+            <div class="left-content">
+                <p class="intro">Fractals are <span class="highlight">powerful tools</span> in ICT Forex strategy when used correctly with proper risk management.</p>
+                
+                <div class="takeaways">
+                    <div class="takeaway">
+                        <div class="takeaway-icon">
+                            <i class="material-icons">auto_graph</i>
+                        </div>
+                        <div class="takeaway-content">
+                            <h3 class="takeaway-title">Market Structure</h3>
+                            <p class="takeaway-desc">Fractals identify key support/resistance levels and potential reversal points</p>
+                        </div>
+                    </div>
+                    
+                    <div class="takeaway">
+                        <div class="takeaway-icon">
+                            <i class="material-icons">sync_alt</i>
+                        </div>
+                        <div class="takeaway-content">
+                            <h3 class="takeaway-title">Multi-timeframe Analysis</h3>
+                            <p class="takeaway-desc">Fractals across timeframes provide stronger confirmation signals</p>
+                        </div>
+                    </div>
+                    
+                    <div class="takeaway">
+                        <div class="takeaway-icon">
+                            <i class="material-icons">security</i>
+                        </div>
+                        <div class="takeaway-content">
+                            <h3 class="takeaway-title">Risk Management</h3>
+                            <p class="takeaway-desc">Always combine fractals with other indicators and use proper stop-losses</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resources">
+                    <h3 class="resources-title">Further Learning Resources</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <i class="material-icons">menu_book</i>
+                            <span class="resource-text">ICT Mentorship Program</span>
+                        </div>
+                        <div class="resource-item">
+                            <i class="material-icons">video_library</i>
+                            <span class="resource-text">TradingView Tutorials</span>
+                        </div>
+                        <div class="resource-item">
+                            <i class="material-icons">public</i>
+                            <span class="resource-text">Forex Factory Forums</span>
+                        </div>
+                        <div class="resource-item">
+                            <i class="material-icons">school</i>
+                            <span class="resource-text">ICT YouTube Channel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-content">
+                <div class="process-container">
+                    <h3 class="process-title">Fractal Trading Process</h3>
+                    <div class="process-flow">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Identify Fractals</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Analyze Market Structure</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Enter/Exit Trade</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Risk Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="qa-section">
+                        <h3 class="qa-title">
+                            <i class="material-icons">question_answer</i>
+                            Questions & Discussion
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <a href="page10.html" class="nav-button nav-left">
+                <i class="material-icons">arrow_back</i>
+            </a>
+            <!-- <a href="page1.html" class="nav-button nav-right">
+                <i class="material-icons">arrow_forward</i>
+            </a> -->
+        </div>
+    </div>
+</body>
+</html>

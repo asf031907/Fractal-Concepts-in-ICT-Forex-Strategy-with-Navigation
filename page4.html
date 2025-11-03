@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding ICT Forex Strategy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('https://sfile.chatglm.cn/images-ppt/a1830c00fa6b.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 40px 70px 20px;
+        }
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .content {
+            display: flex;
+            flex-grow: 1;
+            padding: 0 70px 40px;
+        }
+        .left-content {
+            flex: 1;
+            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .intro {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .key-point {
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .key-point i {
+            color: #64B5F6;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        .highlight {
+            color: #64B5F6;
+            font-weight: 600;
+        }
+        .framework-box {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .framework-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #90CAF9;
+        }
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+        .flow-step {
+            background-color: rgba(100, 181, 246, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            width: 30%;
+            text-align: center;
+            position: relative;
+        }
+        .flow-step:not(:last-child):after {
+            content: '\e5cc';
+            font-family: 'Material Icons';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64B5F6;
+            font-size: 30px;
+        }
+        .flow-step-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #90CAF9;
+        }
+        .flow-step-desc {
+            font-size: 18px;
+        }
+        .key-elements {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            gap: 15px;
+        }
+        .element {
+            background-color: rgba(100, 181, 246, 0.15);
+            border-radius: 6px;
+            padding: 12px;
+            width: calc(50% - 8px);
+            display: flex;
+            align-items: center;
+        }
+        .element i {
+            color: #64B5F6;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        .element-text {
+            font-size: 18px;
+        }
+        .image-container {
+            background-color: rgba(18, 18, 18, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .image-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #90CAF9;
+            text-align: center;
+        }
+        .chart-image {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chart-image img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 4px;
+        }
+        .nav-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        .nav-button:hover {
+            opacity: 1;
+            background-color: rgba(100, 181, 246, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button i {
+            font-size: 36px;
+            color: #64B5F6;
+        }
+        .nav-left {
+            left: 30px;
+        }
+        .nav-right {
+            right: 30px;
+        }
+        .slide:hover .nav-button {
+            opacity: 0.7;
+        }
+        .slide:hover .nav-button:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">Understanding ICT Forex Strategy</h1>
+        </div>
+        <div class="content">
+            <div class="left-content">
+                <p class="intro">Inner Circle Trader (ICT) strategy focuses on <span class="highlight">price action</span>, <span class="highlight">market structure</span>, and <span class="highlight">fractals</span> to identify high-probability trade setups.</p>
+                
+                <div class="key-point">
+                    <i class="material-icons">insights</i>
+                    <span>Multi-timeframe analysis approach</span>
+                </div>
+                <div class="key-point">
+                    <i class="material-icons">trending_up</i>
+                    <span>Identifies <span class="highlight">swing highs/lows</span> and <span class="highlight">BOS</span> (Break of Structure)</span>
+                </div>
+                <div class="key-point">
+                    <i class="material-icons">swap_horiz</i>
+                    <span>Focuses on <span class="highlight">liquidity</span> and <span class="highlight">market reversals</span></span>
+                </div>
+                
+                <div class="framework-box">
+                    <h3 class="framework-title">ICT Framework Integration</h3>
+                    <div class="flow-diagram">
+                        <div class="flow-step">
+                            <h4 class="flow-step-title">Price Action</h4>
+                            <p class="flow-step-desc">Identify key levels & patterns</p>
+                        </div>
+                        <div class="flow-step">
+                            <h4 class="flow-step-title">Market Structure</h4>
+                            <p class="flow-step-desc">Analyze trend & BOS</p>
+                        </div>
+                        <div class="flow-step">
+                            <h4 class="flow-step-title">Fractals</h4>
+                            <p class="flow-step-desc">Confirm entry points</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-content">
+                <div class="image-container">
+                    <h3 class="image-title">Fractal Model in ICT Strategy</h3>
+                    <div class="chart-image">
+                        <img src="https://sfile.chatglm.cn/images-ppt/0c006ef88dda.png" alt="ICT Fractal Model">
+                    </div>
+                    
+                    <div class="key-elements">
+                        <div class="element">
+                            <i class="material-icons">filter_1</i>
+                            <span class="element-text">Higher timeframe bias</span>
+                        </div>
+                        <div class="element">
+                            <i class="material-icons">filter_2</i>
+                            <span class="element-text">Mid timeframe confirmation</span>
+                        </div>
+                        <div class="element">
+                            <i class="material-icons">filter_3</i>
+                            <span class="element-text">Lower timeframe entry</span>
+                        </div>
+                        <div class="element">
+                            <i class="material-icons">place</i>
+                            <span class="element-text">T-Spot identification</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <a href="page3.html" class="nav-button nav-left">
+                <i class="material-icons">arrow_back</i>
+            </a>
+            <a href="page5.html" class="nav-button nav-right">
+                <i class="material-icons">arrow_forward</i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

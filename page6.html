@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Fractals Identify Market Reversals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('https://sfile.chatglm.cn/images-ppt/bc5d633e88e2.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 40px 70px 20px;
+        }
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .content {
+            display: flex;
+            flex-grow: 1;
+            padding: 0 70px 40px;
+        }
+        .left-content {
+            flex: 1;
+            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .key-concept {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .highlight {
+            color: #64B5F6;
+            font-weight: 600;
+        }
+        .reversal-types {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .reversal-type {
+            flex: 1;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .reversal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .reversal-header i {
+            font-size: 28px;
+            margin-right: 10px;
+            color: #64B5F6;
+        }
+        .reversal-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #90CAF9;
+        }
+        .reversal-desc {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+        .key-points {
+            margin-top: 15px;
+        }
+        .key-point {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .key-point i {
+            font-size: 20px;
+            margin-right: 8px;
+            color: #64B5F6;
+        }
+        .chart-container {
+            background-color: rgba(18, 18, 18, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #90CAF9;
+            text-align: center;
+        }
+        .chart-image {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chart-image img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 4px;
+        }
+        .chart-note {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #B0BEC5;
+            text-align: center;
+        }
+        .application-box {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-left: 4px solid #64B5F6;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .application-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #90CAF9;
+        }
+        .application-text {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+        .nav-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        .nav-button:hover {
+            opacity: 1;
+            background-color: rgba(100, 181, 246, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button i {
+            font-size: 36px;
+            color: #64B5F6;
+        }
+        .nav-left {
+            left: 30px;
+        }
+        .nav-right {
+            right: 30px;
+        }
+        .slide:hover .nav-button {
+            opacity: 0.7;
+        }
+        .slide:hover .nav-button:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">How Fractals Identify Market Reversals</h1>
+        </div>
+        <div class="content">
+            <div class="left-content">
+                <p class="key-concept">Fractals serve as <span class="highlight">early warning signals</span> for potential market reversals at key price levels.</p>
+                
+                <div class="reversal-types">
+                    <div class="reversal-type">
+                        <div class="reversal-header">
+                            <i class="material-icons">trending_up</i>
+                            <h3 class="reversal-title">Support Reversal</h3>
+                        </div>
+                        <p class="reversal-desc">Bullish fractals form at support levels where selling pressure weakens</p>
+                        <div class="key-points">
+                            <div class="key-point">
+                                <i class="material-icons">arrow_upward</i>
+                                <span>Price <span class="highlight">bounces</span> upward</span>
+                            </div>
+                            <div class="key-point">
+                                <i class="material-icons">check_circle</i>
+                                <span>Confirmed by <span class="highlight">higher lows</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reversal-type">
+                        <div class="reversal-header">
+                            <i class="material-icons">trending_down</i>
+                            <h3 class="reversal-title">Resistance Reversal</h3>
+                        </div>
+                        <p class="reversal-desc">Bearish fractals form at resistance levels where buying pressure weakens</p>
+                        <div class="key-points">
+                            <div class="key-point">
+                                <i class="material-icons">arrow_downward</i>
+                                <span>Price <span class="highlight">reverses</span> downward</span>
+                            </div>
+                            <div class="key-point">
+                                <i class="material-icons">check_circle</i>
+                                <span>Confirmed by <span class="highlight">lower highs</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="application-box">
+                    <h3 class="application-title">ICT Fractal Reversal Model</h3>
+                    <p class="application-text">In ICT strategy, fractals help identify <span class="highlight">inversion points</span> where price first breaks a level, then returns and closes in the opposite direction—indicating a real market reversal.</p>
+                </div>
+            </div>
+            
+            <div class="right-content">
+                <div class="chart-container">
+                    <h3 class="chart-title">Fractal Reversal Pattern</h3>
+                    <div class="chart-image">
+                        <img src="https://sfile.chatglm.cn/images-ppt/0ecf0839c7d2.jpg" alt="Fractal reversal pattern on forex chart">
+                    </div>
+                    <p class="chart-note">Bearish fractal forms at the 38.2% Fibonacci level, signaling a potential downward reversal</p>
+                </div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <a href="page5.html" class="nav-button nav-left">
+                <i class="material-icons">arrow_back</i>
+            </a>
+            <a href="page7.html" class="nav-button nav-right">
+                <i class="material-icons">arrow_forward</i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fractals in Forex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('https://sfile.chatglm.cn/images-ppt/a0ec1142b436.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 40px 70px 20px;
+        }
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .content {
+            display: flex;
+            flex-grow: 1;
+            padding: 0 70px 40px;
+        }
+        .left-content {
+            flex: 1;
+            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .key-concept {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .key-point {
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .key-point i {
+            color: #64B5F6;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        .highlight {
+            color: #64B5F6;
+            font-weight: 600;
+        }
+        .chart-container {
+            background-color: rgba(18, 18, 18, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #90CAF9;
+            text-align: center;
+        }
+        .chart-image {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chart-image img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 4px;
+        }
+        .chart-note {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #B0BEC5;
+            text-align: center;
+        }
+        .application-box {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-left: 4px solid #64B5F6;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .application-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #90CAF9;
+        }
+        .application-text {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+        .nav-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        .nav-button:hover {
+            opacity: 1;
+            background-color: rgba(100, 181, 246, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button i {
+            font-size: 36px;
+            color: #64B5F6;
+        }
+        .nav-left {
+            left: 30px;
+        }
+        .nav-right {
+            right: 30px;
+        }
+        .slide:hover .nav-button {
+            opacity: 0.7;
+        }
+        .slide:hover .nav-button:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">Fractals in Forex</h1>
+        </div>
+        <div class="content">
+            <div class="left-content">
+                <p class="key-concept">Fractals help traders identify <span class="highlight">repeating patterns</span> in price movements across different timeframes.</p>
+                
+                <div class="key-point">
+                    <i class="material-icons">trending_up</i>
+                    <span>Predict <span class="highlight">price reversals</span> at market extremes</span>
+                </div>
+                <div class="key-point">
+                    <i class="material-icons">timeline</i>
+                    <span>Identify <span class="highlight">trend continuation</span> points</span>
+                </div>
+                <div class="key-point">
+                    <i class="material-icons">sync_alt</i>
+                    <span>Mark <span class="highlight">support & resistance</span> levels</span>
+                </div>
+                
+                <div class="application-box">
+                    <h3 class="application-title">How Traders Use Fractals</h3>
+                    <p class="application-text">Traders spot fractal patterns to time entries and exits, using them as <span class="highlight">confirmation signals</span> for potential market turning points.</p>
+                </div>
+            </div>
+            
+            <div class="right-content">
+                <div class="chart-container">
+                    <h3 class="chart-title">Fractal Patterns on Forex Chart</h3>
+                    <div class="chart-image">
+                        <img src="https://sfile.chatglm.cn/images-ppt/94078b494c36.jpg" alt="Bullish and bearish fractals on forex chart">
+                    </div>
+                    <p class="chart-note">Bullish fractals (green) indicate potential upward reversals, while bearish fractals (red) suggest possible downward reversals</p>
+                </div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <a href="page2.html" class="nav-button nav-left">
+                <i class="material-icons">arrow_back</i>
+            </a>
+            <a href="page4.html" class="nav-button nav-right">
+                <i class="material-icons">arrow_forward</i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risks and Limitations of Using Fractals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('https://sfile.chatglm.cn/images-ppt/04b06e167879.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 40px 70px 20px;
+        }
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .content {
+            display: flex;
+            flex-grow: 1;
+            padding: 0 70px 40px;
+        }
+        .left-content {
+            flex: 1;
+            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .intro {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .highlight {
+            color: #64B5F6;
+            font-weight: 600;
+        }
+        .limitations-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        .limitation {
+            display: flex;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .limitation-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .limitation-icon i {
+            font-size: 28px;
+            color: #F44336;
+        }
+        .limitation-content {
+            flex-grow: 1;
+        }
+        .limitation-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #F44336;
+            margin-bottom: 5px;
+        }
+        .limitation-desc {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+        .risk-management {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-left: 4px solid #64B5F6;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: auto;
+        }
+        .risk-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #90CAF9;
+        }
+        .risk-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .risk-point {
+            display: flex;
+            align-items: center;
+            background-color: rgba(100, 181, 246, 0.15);
+            border-radius: 6px;
+            padding: 10px;
+            width: calc(50% - 5px);
+        }
+        .risk-point i {
+            font-size: 20px;
+            margin-right: 8px;
+            color: #64B5F6;
+        }
+        .risk-text {
+            font-size: 18px;
+        }
+        .chart-container {
+            background-color: rgba(18, 18, 18, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #90CAF9;
+            text-align: center;
+        }
+        .chart-image {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chart-image img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 4px;
+        }
+        .chart-note {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #B0BEC5;
+            text-align: center;
+        }
+        .nav-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(100, 181, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        .nav-button:hover {
+            opacity: 1;
+            background-color: rgba(100, 181, 246, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button i {
+            font-size: 36px;
+            color: #64B5F6;
+        }
+        .nav-left {
+            left: 30px;
+        }
+        .nav-right {
+            right: 30px;
+        }
+        .slide:hover .nav-button {
+            opacity: 0.7;
+        }
+        .slide:hover .nav-button:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">Risks and Limitations of Using Fractals</h1>
+        </div>
+        <div class="content">
+            <div class="left-content">
+                <p class="intro">While fractals are valuable tools, they have <span class="highlight">significant limitations</span> when used in isolation.</p>
+                
+                <div class="limitations-container">
+                    <div class="limitation">
+                        <div class="limitation-icon">
+                            <i class="material-icons">warning</i>
+                        </div>
+                        <div class="limitation-content">
+                            <h3 class="limitation-title">False Signals</h3>
+                            <p class="limitation-desc">Fractals can generate false signals during high volatility or choppy markets</p>
+                        </div>
+                    </div>
+                    
+                    <div class="limitation">
+                        <div class="limitation-icon">
+                            <i class="material-icons">schedule</i>
+                        </div>
+                        <div class="limitation-content">
+                            <h3 class="limitation-title">Lagging Indicator</h3>
+                            <p class="limitation-desc">Fractals require confirmation from 2 subsequent bars, creating inherent delay</p>
+                        </div>
+                    </div>
+                    
+                    <div class="limitation">
+                        <div class="limitation-icon">
+                            <i class="material-icons">repeat</i>
+                        </div>
+                        <div class="limitation-content">
+                            <h3 class="limitation-title">Overabundance</h3>
+                            <p class="limitation-desc">Fractals appear frequently on charts, making it difficult to identify the most significant ones</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="risk-management">
+                    <h3 class="risk-title">Risk Management Strategies</h3>
+                    <div class="risk-points">
+                        <div class="risk-point">
+                            <i class="material-icons">verified</i>
+                            <span class="risk-text">Combine with other indicators</span>
+                        </div>
+                        <div class="risk-point">
+                            <i class="material-icons">trending_up</i>
+                            <span class="risk-text">Multi-timeframe analysis</span>
+                        </div>
+                        <div class="risk-point">
+                            <i class="material-icons">block</i>
+                            <span class="risk-text">Strict stop-loss placement</span>
+                        </div>
+                        <div class="risk-point">
+                            <i class="material-icons">calculate</i>
+                            <span class="risk-text">Favorable risk-reward ratio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-content">
+                <div class="chart-container">
+                    <h3 class="chart-title">False Fractal Signal Example</h3>
+                    <div class="chart-image">
+                        <img src="https://sfile.chatglm.cn/images-ppt/650091cd6334.jpg" alt="False fractal signal example">
+                    </div>
+                    <p class="chart-note">This fractal signal failed to predict price movement accurately, highlighting the importance of confirmation</p>
+                </div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <a href="page9.html" class="nav-button nav-left">
+                <i class="material-icons">arrow_back</i>
+            </a>
+            <a href="end.html" class="nav-button nav-right">
+                <i class="material-icons">arrow_forward</i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
