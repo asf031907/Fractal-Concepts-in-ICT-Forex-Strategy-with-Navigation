@@ -1,0 +1,1 @@
+# Fractal-Concepts-in-ICT-Forex-Strategy-with-Navigation
